@@ -1,6 +1,5 @@
 {
-  "appId": "com.tujuego.app",
-  "appName": "Mi Juego",
-  "webDir": "www",
-  "bundledWebRuntime": false
+  "appId": "com.kamui.nochezombi3d",
+  "appName": "Noche Zombi 3D",
+  "webDir": "."
 }
