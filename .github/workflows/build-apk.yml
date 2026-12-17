@@ -23,11 +23,20 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Preparar carpeta www
+        run: |
+          mkdir -p www
+          for item in *; do
+            if [ "$item" != "www" ] && [ "$item" != "android" ] && [ "$item" != "node_modules" ] && [ "$item" != "package.json" ] && [ "$item" != "package-lock.json" ] && [ "$item" != "capacitor.config.json" ]; then
+              cp -r "$item" www/
+            fi
+          done
+
       - name: Instalar dependencias y agregar Android
         run: |
           npm install
           npx cap add android
-          npx cap sync
+          npx cap sync android
 
       - name: Compilar APK de depuración
         run: |
